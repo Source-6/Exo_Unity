@@ -124,6 +124,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   actions: {fileID: -944628639613478452, guid: ac3896e91c55b244097cd072d966bea5, type: 3}
   speed: 1
+  intensity: 20
 --- !u!54 &-6839664941989005523
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -10,6 +10,7 @@ public class PlayerControl : MonoBehaviour
 
     public InputActionAsset actions;
     public float speed = 1f;
+    public float intensity = 1f;
     private InputAction xAxis;
     private InputAction yAxis;
 
@@ -45,6 +46,7 @@ public class PlayerControl : MonoBehaviour
     {
         float xMove = xAxis.ReadValue<float>();
         transform.position += speed * Time.deltaTime * xMove * transform.right;
+        Debug.Log(xMove);
 
     }
 
@@ -56,7 +58,9 @@ public class PlayerControl : MonoBehaviour
 
     private void MoveY()
     {
-        
+        float yMove = yAxis.ReadValue<float>();
+        transform.position += intensity * Time.deltaTime * yMove * transform.up;
+        Debug.Log("saut");
     }
 
 }
