@@ -3,6 +3,7 @@
 using UnityEngine.InputSystem;
 using UnityEngine;
 using UnityEditor.Callbacks;
+using UnityEngine.Rendering;
 
 
 [RequireComponent(typeof(Rigidbody))]
@@ -13,7 +14,7 @@ public class PlayerControl : MonoBehaviour
 
     public InputActionAsset actions;
     public float speed = 1f;
-    [SerializeField] float jumpIntensity = 1f;
+    [SerializeField] float jumpIntensity = 5f;
     [SerializeField] float jumpHeigth = 20f;
     private InputAction xAxis;
     private InputAction yAxis;
@@ -26,9 +27,11 @@ public class PlayerControl : MonoBehaviour
         xAxis = actions.FindActionMap("CubeActionsMap").FindAction("XAxis");
         yAxis = actions.FindActionMap("CubeActionsMap").FindAction("YAxis");
         isGrounded = true;
+        
         rigidbody = GetComponent<Rigidbody>();
         this.startingPos = startingPos;
-        SetPosition(startingPos);
+
+
         MoveX();
         MoveZ();
         Jump();
@@ -39,6 +42,22 @@ public class PlayerControl : MonoBehaviour
         MoveX();
         MoveZ();
         Jump();
+    }
+
+    public void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.tag == "Ground")
+        {
+            isGrounded = true;
+        }
+    }
+
+    public void OnCollisionExit(Collision collision)
+    {
+        if (collision.gameObject.tag == "Ground")
+        {
+            //dont worry
+        }
     }
 
     void OnEnable()
@@ -54,18 +73,21 @@ public class PlayerControl : MonoBehaviour
 
     private void SetPosition(Vector3 position)
     {
-        rigidbody.MovePosition(position);
+        //an unsuccesful attempt to change de spawn position of the cube (4h spent on this)
+
     }
 
     private void MoveX()  //left right
     {
         float xMove = xAxis.ReadValue<float>();
-        transform.position += speed * Time.deltaTime * xMove * transform.right;
+        Vector3 mouvementX = speed * Time.deltaTime * xMove * transform.right;
+        rigidbody.MovePosition(rigidbody.position + mouvementX);
     }
 
     private void MoveZ()    //make the cube move forward (no inputs)
     {
-        transform.position += speed * Time.deltaTime * transform.forward;
+        Vector3 mouvementZ = speed * Time.deltaTime * transform.forward;
+        rigidbody.MovePosition(rigidbody.position + mouvementZ);
 
     }
 
@@ -75,8 +97,10 @@ public class PlayerControl : MonoBehaviour
         float yMove = yAxis.ReadValue<float>();
         // transform.position += intensity * Time.deltaTime * yMove * transform.up;
 
-        transform.position += jumpIntensity * Time.deltaTime * yMove * transform.up;
+        //transform.position += jumpIntensity * Time.deltaTime * yMove * transform.up;
+        rigidbody.AddForce(Vector3.up * jumpIntensity, ForceMode.Impulse);
         isGrounded = false;
+        Debug.Log($"grounded : {isGrounded}, ymove {yMove}");
 
         // Debug.Log($"intensity : {intensity}, yMove : {yMove}, tranform.up : {transform.up}, transform.position : {transform.position}");
 

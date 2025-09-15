@@ -7,11 +7,11 @@ public class RoadManager : MonoBehaviour
 
     public float roadLength;
     public float roadWidth;
-    // public Transform transform;
+    private Transform transform;
     public void Initialize()
     {
-        roadLength = transform.localScale.z * 10;
-        roadWidth = transform.localScale.x * 10;
-        transform.position = new Vector3();
+        // roadLength = transform.localScale.z * 10;
+        // roadWidth = transform.localScale.x * 10;
+        transform.position = new Vector3(0,0,100);
     }
 }
