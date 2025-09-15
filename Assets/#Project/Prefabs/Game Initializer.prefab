@@ -46,4 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gameManager: {fileID: 4557867577189911206, guid: 750cfd474a3ad2745bba33db67ba5f5e, type: 3}
   playerControl: {fileID: 5909662276028707060, guid: c8f1b58f6405e4d47a88a50873b36353, type: 3}
+  startingPlayerPos: {x: 0, y: 0, z: 0}
   cameraFollow: {fileID: 5730567466937606786, guid: 60bc66623440afd4f93a06004e2e9b67, type: 3}
+  roadManager: {fileID: 7969780142767834070, guid: 571321a7f328c8f4c9c7249d612fc3c4, type: 3}
+  road: {fileID: 5219173941213659506, guid: 571321a7f328c8f4c9c7249d612fc3c4, type: 3}

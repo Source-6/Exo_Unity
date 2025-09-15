@@ -1,39 +1,49 @@
-using System.Collections;
-using System.Collections.Generic;
+// using System.Collections;
+// using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine;
+using UnityEditor.Callbacks;
+
+
+[RequireComponent(typeof(Rigidbody))]
 
 public class PlayerControl : MonoBehaviour
 {
 
-    //public InputActions actions;
 
     public InputActionAsset actions;
     public float speed = 1f;
-    public float intensity = 1f;
+    [SerializeField] float jumpIntensity = 1f;
+    [SerializeField] float jumpHeigth = 20f;
     private InputAction xAxis;
     private InputAction yAxis;
+    private Rigidbody rigidbody;
+    private Vector3 startingPos;
+    private bool isGrounded;
 
-    public void Initialize()
+    public void Initialize(Vector3 startingPos)
     {
         xAxis = actions.FindActionMap("CubeActionsMap").FindAction("XAxis");
         yAxis = actions.FindActionMap("CubeActionsMap").FindAction("YAxis");
+        isGrounded = true;
+        rigidbody = GetComponent<Rigidbody>();
+        this.startingPos = startingPos;
+        SetPosition(startingPos);
         MoveX();
         MoveZ();
-        MoveY();
+        Jump();
     }
 
     public void Process()
     {
         MoveX();
         MoveZ();
-        MoveY();
+        Jump();
     }
 
     void OnEnable()
     {
         actions.FindActionMap("CubeActionsMap").Enable();
-
     }
 
     void OnDisable()
@@ -42,12 +52,15 @@ public class PlayerControl : MonoBehaviour
     }
 
 
-    private void MoveX()
+    private void SetPosition(Vector3 position)
+    {
+        rigidbody.MovePosition(position);
+    }
+
+    private void MoveX()  //left right
     {
         float xMove = xAxis.ReadValue<float>();
         transform.position += speed * Time.deltaTime * xMove * transform.right;
-        Debug.Log(xMove);
-
     }
 
     private void MoveZ()    //make the cube move forward (no inputs)
@@ -56,11 +69,24 @@ public class PlayerControl : MonoBehaviour
 
     }
 
-    private void MoveY()
+    private void Jump()   //(trying to) make the cube jump
     {
+
         float yMove = yAxis.ReadValue<float>();
-        transform.position += intensity * Time.deltaTime * yMove * transform.up;
-        Debug.Log("saut");
+        // transform.position += intensity * Time.deltaTime * yMove * transform.up;
+
+        transform.position += jumpIntensity * Time.deltaTime * yMove * transform.up;
+        isGrounded = false;
+
+        // Debug.Log($"intensity : {intensity}, yMove : {yMove}, tranform.up : {transform.up}, transform.position : {transform.position}");
+
+        // Debug.Log($"saut {yMove}");
+
+
+
+
+
+
     }
 
 }
